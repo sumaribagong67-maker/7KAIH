@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7 Kebiasaan Anak Indonesia Hebat — Multi-Kelas (6 Kelas & 70 Siswa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #14532d;
+      --green-mid: #16a34a;
+      --blue-primary: #1d63dc;
+      --bg-workspace: #0f172a;
+      --text-main: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--bg-workspace);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP WORKSPACE BAR */
+    .workspace-topbar {
+      height: 54px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      flex-shrink: 0;
+      gap: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #16a34a, #0ea5e9);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .api-status-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-top:hover { background: #334155; }
+    .btn-top.primary { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .btn-top.primary:hover { background: #15803d; }
+
+    .mobile-pane-switcher { display: none; }
+
+    /* SPLIT SCREEN */
+    .split-container {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      overflow: hidden;
+      height: calc(100vh - 54px);
+    }
+
+    /* =========================================================================
+       PANEL KIRI: OUTPUT LAPORAN PEMBINAAN KARAKTER (A4 PRINT READY)
+       ========================================================================= */
+    .left-output-pane {
+      background: #1e293b;
+      overflow-y: auto;
+      padding: 16px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 1px solid #334155;
+    }
+
+    .pane-label-bar {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #cbd5e1;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 163, 74, 0.2);
+      color: #86efac;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .report-sheet {
+      width: 100%;
+      max-width: 820px;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .report-header {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      padding: 15px 22px 12px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.75fr;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 3px solid #15803d;
+    }
+
+    .kop-school { display: flex; align-items: center; gap: 10px; }
+
+    .school-crest {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14532d, #16a34a);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      border: 2px solid #eab308;
+    }
+
+    .kop-text .pemkab { font-size: 10px; font-weight: 700; color: #334155; }
+    .kop-text .dinas { font-size: 10px; font-weight: 600; color: #475569; }
+    .kop-text .sekolah-nama { font-size: 13px; font-weight: 800; color: #14532d; margin: 1px 0; }
+    .kop-text .alamat { font-size: 9px; color: #64748b; }
+
+    .program-logo-box { text-align: center; }
+    .program-logo-top { display: inline-flex; align-items: center; gap: 6px; }
+    .logo-seven { font-size: 34px; font-weight: 900; color: #16a34a; line-height: 1; }
+    .logo-words { text-align: left; line-height: 1.1; }
+    .logo-words strong { display: block; font-size: 13px; color: #1d4ed8; font-weight: 800; }
+    .logo-words span { font-size: 11px; font-weight: 700; color: #0369a1; }
+    .program-pill {
+      margin-top: 4px;
+      display: inline-block;
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .header-illustration { display: flex; justify-content: flex-end; gap: 4px; font-size: 24px; }
+
+    .report-title-banner {
+      background: linear-gradient(90deg, #14532d 0%, #166534 50%, #14532d 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+    }
+    .report-title-banner h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+    .report-title-banner p { font-size: 12px; font-weight: 600; color: #fde047; margin-top: 2px; }
+
+    .periode-chip-wrap { text-align: center; background: #f8fafc; padding: 6px 0 8px; }
+    .periode-chip {
+      display: inline-block;
+      background: #bef264;
+      color: #14532d;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 20px;
+      border-radius: 999px;
+      border: 1px solid #84cc16;
+    }
+
+    .report-body { padding: 10px 18px 18px; }
+
+    .student-summary-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr 0.85fr 0.85fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bio-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bio-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #ef4444;
+      background: #fee2e2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .bio-table { font-size: 11.5px; line-height: 1.55; width: 100%; }
+    .bio-table td:first-child { font-weight: 600; color: #475569; width: 48px; }
+    .bio-table td:last-child { font-weight: 800; color: #0f172a; }
+
+    .kpi-card {
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+    }
+
+    .kpi-card.green { background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); color: #fff; border-color: #14532d; }
+    .kpi-card.blue { background: #eff6ff; border-color: #93c5fd; }
+    .kpi-card.amber { background: #fffbeb; border-color: #fcd34d; }
+    .kpi-label { font-size: 10.5px; font-weight: 700; }
+    .kpi-value { font-size: 22px; font-weight: 900; line-height: 1.15; margin: 2px 0; }
+    .kpi-sub { font-size: 10.5px; font-weight: 700; }
+    .stars-row { color: #fde047; font-size: 12px; letter-spacing: 1px; margin-top: 2px; }
+    .level-pill {
+      background: #f59e0b;
+      color: #fff;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .habits-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 11px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .habits-table thead th {
+      background: #14532d;
+      color: #ffffff;
+      padding: 8px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .habits-table thead th:first-child { text-align: center; width: 34px; }
+    .habits-table tbody td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: middle; }
+    .habits-table tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .habit-name-cell { display: flex; align-items: center; gap: 7px; font-weight: 700; color: #0f172a; }
+    .habit-icon-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: #dcfce7;
+      flex-shrink: 0;
+    }
+
+    .progress-cell { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #14532d; }
+    .progress-track { flex: 1; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; min-width: 75px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #15803d); border-radius: 999px; transition: width 0.3s ease; }
+
+    .evidence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 3px 7px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .bottom-cards-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-box-header { background: #14532d; color: #fff; padding: 6px 10px; font-size: 11px; font-weight: 700; }
+    .section-box-body { padding: 9px 10px; font-size: 10.5px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .chart-area {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 110px;
+      padding-top: 16px;
+      border-bottom: 1px solid #cbd5e1;
+      gap: 5px;
+    }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .chart-val { font-size: 8.5px; font-weight: 800; color: #334155; margin-bottom: 2px; }
+    .chart-bar { width: 100%; max-width: 22px; border-radius: 4px 4px 0 0; transition: height 0.3s ease; }
+    .chart-caption { text-align: center; font-size: 10px; font-weight: 700; color: #475569; margin-top: 5px; }
+
+    .prestasi-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .prestasi-list li { display: flex; align-items: flex-start; gap: 5px; font-size: 10px; line-height: 1.35; font-weight: 600; }
+    .prestasi-banner {
+      margin-top: 8px;
+      background: linear-gradient(90deg, #f59e0b, #eab308);
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      font-size: 10px;
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+
+    .teacher-note-text { font-size: 10px; line-height: 1.42; color: #1e293b; text-align: justify; }
+    .teacher-sign { margin-top: 8px; text-align: center; font-size: 9.5px; line-height: 1.3; }
+    .sign-cursive { font-family: 'Brush Script MT', cursive; font-size: 18px; color: #1e3a8a; margin: 2px 0; }
+
+    .report-footer-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #dcfce7 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .refleksi-box h4 { font-size: 11px; font-weight: 800; color: #14532d; margin-bottom: 5px; }
+    .refleksi-item { font-size: 10px; margin-bottom: 3px; line-height: 1.35; }
+    .quote-qr-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .quote-text { font-style: italic; font-weight: 800; font-size: 11px; color: #14532d; text-align: center; line-height: 1.35; }
+    .qr-box { display: flex; align-items: center; gap: 6px; background: #fff; padding: 6px; border-radius: 8px; border: 1px solid #cbd5e1; flex-shrink: 0; }
+    .qr-caption { font-size: 8.5px; font-weight: 700; color: #334155; max-width: 62px; line-height: 1.2; }
+
+    /* =========================================================================
+       PANEL KANAN: INTERACTIVE UI/UX MOBILE APP (MULTI-SISWA 6 KELAS)
+       ========================================================================= */
+    .right-ui-pane {
+      background: #0f172a;
+      overflow-y: auto;
+      padding: 14px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ui-header-controls {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #1e293b;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      padding: 7px 6px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-tab.active { background: #2563eb; color: #fff; }
+
+    .screen-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .screen-pills::-webkit-scrollbar { height: 4px; }
+    .screen-pills::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+    .screen-pill {
+      white-space: nowrap;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .screen-pill.active { background: #0ea5e9; border-color: #0ea5e9; color: #fff; }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      background: #f8fafc;
+      border-radius: 28px;
+      border: 8px solid #1e293b;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 680px;
+    }
+
+    .app-topbar {
+      background: linear-gradient(135deg, #1d63dc 0%, #2563eb 100%);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .app-topbar-left { display: flex; align-items: center; gap: 9px; }
+    .app-mini-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .app-topbar h2 { font-size: 13px; font-weight: 800; }
+    .app-topbar p { font-size: 10px; opacity: 0.92; }
+
+    .btn-switch-user {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-switch-user:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .app-content {
+      flex: 1;
+      padding: 13px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ui-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 13px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .ui-card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .habit-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .habit-row-item:hover { border-color: #2563eb; background: #eff6ff; }
+    .habit-row-left { display: flex; align-items: center; gap: 9px; }
+    .habit-row-info strong { display: block; font-size: 12px; color: #0f172a; }
+    .habit-row-info span { font-size: 10px; color: #64748b; }
+
+    .status-chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .form-group { margin-bottom: 9px; }
+    .form-label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .form-control {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      color: #0f172a;
+      background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    .kelas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .kelas-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kelas-btn.active { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+    .student-pick-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .student-pick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .student-pick-item:hover { border-color: #2563eb; background: #eff6ff; }
+    .student-pick-item.selected { border-color: #16a34a; background: #f0fdf4; }
+
+    .btn-app-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-app-secondary {
+      width: 100%;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .badge-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .badge-btn { padding: 8px 6px; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .badge-btn.active { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+
+    .app-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 6px 4px;
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .nav-item.active { color: #2563eb; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #14532d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      transform: translateY(120%);
+      transition: transform 0.25s ease;
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      body { height: auto; overflow: auto; }
+      .split-container { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .mobile-pane-switcher { display: flex; gap: 6px; }
+      .pane-hidden-mobile { display: none !important; }
+    }
+
+    @media print {
+      body { background: #fff !important; height: auto !important; overflow: visible !important; }
+      .workspace-topbar, .right-ui-pane, .pane-label-bar { display: none !important; }
+      .split-container { display: block !important; height: auto !important; }
+      .left-output-pane { background: #fff !important; padding: 0 !important; border: none !important; overflow: visible !important; }
+      .report-sheet { max-width: 100% !important; box-shadow: none !important; border: none !important; border-radius: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR WORKSPACE -->
+  <header class="workspace-topbar">
+    <div class="brand-title">
+      <span class="brand-badge">7 KEBIASAAN HEBAT</span>
+      <span>6 Kelas & 70 Siswa • Live Output & UI/UX</span>
+      <span class="api-status-pill" id="apiStatusPill">Menghubungkan Google Sheets...</span>
+    </div>
+
+    <div class="mobile-pane-switcher">
+      <button class="btn-top" onclick="toggleMobilePane('left')">📄 Output Kiri</button>
+      <button class="btn-top" onclick="toggleMobilePane('right')">📱 UI/UX Kanan</button>
+    </div>
+
+    <div class="topbar-controls">
+      <button class="btn-top" onclick="resetDemoData()" title="Kembalikan data awal 70 siswa">↻ Reset Data</button>
+      <button class="btn-top primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT SCREEN -->
+  <main class="split-container">
+
+    <!-- ===================================================================
+         SEBELAH KIRI: LIVE OUTPUT LAPORAN PEMBINAAN KARAKTER SISWA
+         =================================================================== -->
+    <section id="leftPane" class="left-output-pane">
+      <div class="pane-label-bar">
+        <span><strong>PANEL KIRI:</strong> Output Laporan Karakter (<span id="topActiveStudentTag">Andi Pratama - IV</span>)</span>
+        <span class="sync-indicator"><span class="sync-dot"></span> Sinkron Per Siswa</span>
+      </div>
+
+      <article class="report-sheet" id="reportSheet">
+        <!-- KOP SURAT -->
+        <div class="report-header">
+          <div class="kop-school">
+            <div class="school-crest">SDN</div>
+            <div class="kop-text">
+              <div class="pemkab" id="repPemkab">Pemerintah Kabupaten Banyuwangi</div>
+              <div class="dinas" id="repDinas">Dinas Pendidikan dan Kebudayaan</div>
+              <div class="sekolah-nama" id="repSekolah">SD Negeri 3 Kendalrejo</div>
+              <div class="alamat" id="repAlamat">Jl. Paluagung No. 10, Kec. Tegaldlimo, Kab. Banyuwangi</div>
+            </div>
+          </div>
+
+          <div class="program-logo-box">
+            <div class="program-logo-top">
+              <span class="logo-seven">7</span>
+              <div class="logo-words">
+                <strong>Kebiasaan</strong>
+                <span>Anak Indonesia Hebat</span>
+              </div>
+            </div>
+            <div><span class="program-pill">Anak Hebat, Indonesia Kuat</span></div>
+          </div>
+
+          <div class="header-illustration" aria-hidden="true">
+            <span>👦🏻</span><span>🧕🏻</span><span>👧🏻</span>
+          </div>
+        </div>
+
+        <!-- BANNER JUDUL -->
+        <div class="report-title-banner">
+          <h1>LAPORAN PEMBINAAN KARAKTER SISWA</h1>
+          <p>“7 Kebiasaan Anak Indonesia Hebat”</p>
+        </div>
+        <div class="periode-chip-wrap">
+          <span class="periode-chip" id="repPeriode">Periode : 1 – 31 Mei 2026</span>
+        </div>
+
+        <div class="report-body">
+          <!-- IDENTITAS & 3 KPI -->
+          <div class="student-summary-grid">
+            <div class="bio-card">
+              <div class="bio-avatar" id="repAvatar">👦🏻</div>
+              <table class="bio-table">
+                <tr><td>Nama</td><td>: <span id="repNama">Andi Pratama</span></td></tr>
+                <tr><td>Kelas</td><td>: <span id="repKelas">IV (Empat)</span></td></tr>
+                <tr><td>NISN</td><td>: <span id="repNisn">0123456789</span></td></tr>
+              </table>
+            </div>
+
+            <div class="kpi-card green">
+              <div class="kpi-label">🏆 Skor Karakter</div>
+              <div class="kpi-value" id="repSkorTotal">92%</div>
+              <div class="kpi-sub" id="repPredikat">Sangat Baik</div>
+              <div class="stars-row" id="repStars">★★★★★</div>
+            </div>
+
+            <div class="kpi-card blue">
+              <div class="kpi-label" style="color:#1e40af;">📅 Kehadiran</div>
+              <div class="kpi-value" style="color:#0f172a;" id="repKehadiranPct">100%</div>
+              <div class="kpi-sub" style="color:#334155;" id="repKehadiranHari">(22 / 22 hari)</div>
+            </div>
+
+            <div class="kpi-card amber">
+              <div class="kpi-label" style="color:#92400e;">🏅 Level</div>
+              <div class="kpi-sub" style="color:#0f172a; margin-top:2px;" id="repLevelTitle">Penjelajah Kebiasaan</div>
+              <div class="level-pill" id="repLevelBadge">Lv. 4</div>
+            </div>
+          </div>
+
+          <!-- TABEL 7 KEBIASAAN -->
+          <table class="habits-table">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>7 Kebiasaan</th>
+                <th>Capaian</th>
+                <th>Bukti Kegiatan</th>
+                <th>Refleksi Siswa</th>
+              </tr>
+            </thead>
+            <tbody id="repHabitsBody"></tbody>
+          </table>
+
+          <!-- 3 KOLOM TENGAH -->
+          <div class="bottom-cards-grid">
+            <div class="section-box">
+              <div class="section-box-header">📊 Grafik Perkembangan</div>
+              <div class="section-box-body">
+                <div class="chart-area" id="repChartArea"></div>
+                <div class="chart-caption" id="repChartCaption">Mei 2026</div>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="section-box-header">🏆 Prestasi & Apresiasi</div>
+              <div class="section-box-body">
+                <ul class="prestasi-list" id="repPrestasiList"></ul>
+                <div class="prestasi-banner">Pertahankan dan tingkatkan prestasi ini!</div>
+              </div>
+            </div>
+
+            <div class="section-box">
+              <div class="section-box-header">👩‍🏫 Catatan Guru</div>
+              <div class="section-box-body">
+                <p class="teacher-note-text" id="repCatatanGuru"></p>
+                <div class="teacher-sign">
+                  <div id="repTanggalTTD">Kendalrejo, 31 Mei 2026</div>
+                  <div id="repJabatanGuru">Guru Kelas IV (Empat)</div>
+                  <div class="sign-cursive" id="repSignCursive">Siti Nurhaliza</div>
+                  <div><strong id="repNamaGuru">Siti Nurhaliza, S.Pd.</strong></div>
+                  <div id="repNipGuru">NIP. 198601012010012003</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOTER REFLEKSI & QR -->
+          <div class="report-footer-grid">
+            <div class="refleksi-box">
+              <h4>💡 Refleksi Bulan Ini</h4>
+              <div class="refleksi-item"><strong>“Apa yang sudah menjadi kebiasaanku?” :</strong> <span id="repRef1"></span></div>
+              <div class="refleksi-item"><strong>“Apa yang masih sulit?” :</strong> <span id="repRef2"></span></div>
+              <div class="refleksi-item"><strong>“Apa yang ingin aku lakukan selanjutnya?” :</strong> <span id="repRef3"></span></div>
+            </div>
+
+            <div class="quote-qr-box">
+              <div class="quote-text">“Langkah kecil hari ini, membentuk masa depan yang hebat”</div>
+              <div class="qr-box">
+                <svg width="46" height="46" viewBox="0 0 36 36" fill="#0f172a" aria-label="QR Code Portofolio">
+                  <path d="M2 2h10v10H2V2zm2 2v6h6V4H4zm2 2h2v2H6V6zm18-4h10v10H24V2zm2 2v6h6V4h-6zm2 2h2v2h-2V6zM2 24h10v10H2V24zm2 2v6h6v-6H4zm2 2h2v2H6v-2zm10-24h2v4h-2V4zm4 2h2v4h-2V6zm-6 6h4v2h-4v-2zm6 2h4v4h-4v-4zm-8 4h4v4h-4v-4zm12 0h4v2h-4v-2zm-6 6h4v4h-4v-4zm6 2h4v4h-4v-4zm-10 4h4v4h-4v-4zm12 2h4v4h-4v-4z"/>
+                </svg>
+                <div class="qr-caption">Scan untuk melihat portofolio lengkap saya</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===================================================================
+         SEBELAH KANAN: INTERACTIVE UI/UX MOBILE APP (6 KELAS & 70 SISWA)
+         =================================================================== -->
+    <section id="rightPane" class="right-ui-pane">
+      <div class="ui-header-controls">
+        <!-- ROLE SWITCHER -->
+        <div class="role-tabs">
+          <button class="role-tab active" data-role="siswa" onclick="switchRole('siswa')">👦🏻 Mode Siswa</button>
+          <button class="role-tab" data-role="ortu" onclick="switchRole('ortu')">👨‍👩‍👦 Orang Tua</button>
+          <button class="role-tab" data-role="guru" onclick="switchRole('guru')">👩‍🏫 Mode Guru</button>
+        </div>
+
+        <!-- SCREEN SELECTOR -->
+        <div class="screen-pills" id="screenPills">
+          <button class="screen-pill" data-screen="login" onclick="switchScreen('login')">🔑 Pilih Siswa (70)</button>
+          <button class="screen-pill active" data-screen="dashboard" onclick="switchScreen('dashboard')">1. Dashboard Siswa</button>
+          <button class="screen-pill" data-screen="detail" onclick="switchScreen('detail')">2. Detail Kebiasaan</button>
+          <button class="screen-pill" data-screen="jurnal" onclick="switchScreen('jurnal')">3. Jurnal Harian</button>
+          <button class="screen-pill" data-screen="perkembangan" onclick="switchScreen('perkembangan')">4. Perkembangan</button>
+          <button class="screen-pill" data-screen="refleksi" onclick="switchScreen('refleksi')">5. Refleksi Diri</button>
+          <button class="screen-pill" data-screen="ortu" onclick="switchScreen('ortu')">6. Mode Orang Tua</button>
+          <button class="screen-pill" data-screen="guru" onclick="switchScreen('guru')">7. Dashboard Guru</button>
+          <button class="screen-pill" data-screen="profil" onclick="switchScreen('profil')">8. Profil & Portofolio</button>
+        </div>
+      </div>
+
+      <!-- PHONE UI FRAME -->
+      <div class="phone-frame">
+        <div class="app-topbar">
+          <div class="app-topbar-left">
+            <div class="app-mini-badge">7</div>
+            <div>
+              <h2 id="appStudentHeaderName">Andi Pratama</h2>
+              <p id="appSubHeader">Kelas IV (Empat) • SDN 3 Kendalrejo</p>
+            </div>
+          </div>
+          <button class="btn-switch-user" onclick="switchScreen('login')">🔄 Ganti Siswa</button>
+        </div>
+
+        <div class="app-content" id="appScreenBody"></div>
+
+        <nav class="app-bottom-nav">
+          <button class="nav-item active" onclick="switchScreen('dashboard')"><span>🏠</span>Beranda</button>
+          <button class="nav-item" onclick="switchScreen('jurnal')"><span>📓</span>Jurnal</button>
+          <button class="nav-item" onclick="switchScreen('perkembangan')"><span>📈</span>Progres</button>
+          <button class="nav-item" onclick="switchScreen('refleksi')"><span>🏅</span>Refleksi</button>
+          <button class="nav-item" onclick="switchScreen('profil')"><span>👤</span>Profil</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Perubahan disinkronkan ke Laporan Kiri!</div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI BACKEND GOOGLE APPS SCRIPT (SUDAH TERHUBUNG)
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwCzjHgZHjrpoc5gN74JicigrMZWDMtOh3hcJddTzytpq2ZTrvLWj5vAgm0nDVWIXDH/exec";
+
+    const HABIT_META = [
+      { kode: "K1", nama: "Bangun Pagi", icon: "🌅", color: "#22c55e" },
+      { kode: "K2", nama: "Beribadah", icon: "🕌", color: "#3b82f6" },
+      { kode: "K3", nama: "Berolahraga", icon: "🏃‍♂️", color: "#f97316" },
+      { kode: "K4", nama: "Makan Sehat", icon: "🥗", color: "#a855f7" },
+      { kode: "K5", nama: "Gemar Belajar", icon: "📘", color: "#06b6d4" },
+      { kode: "K6", nama: "Bermasyarakat", icon: "🤝", color: "#84cc16" },
+      { kode: "K7", nama: "Tidur Cepat", icon: "🌙", color: "#1d4ed8" }
+    ];
+
+    const KELAS_LIST = [
+      "I (Satu)", "II (Dua)", "III (Tiga)", "IV (Empat)", "V (Lima)", "VI (Enam)"
+    ];
+
+    const WALI_KELAS_MAP = {
+      "I (Satu)": { nama: "Rina Marlina, S.Pd.", nip: "198803122011012001" },
+      "II (Dua)": { nama: "Ahmad Fauzi, S.Pd.", nip: "198507192010011002" },
+      "III (Tiga)": { nama: "Dewi Kartika, S.Pd.", nip: "198709252012012004" },
+      "IV (Empat)": { nama: "Siti Nurhaliza, S.Pd.", nip: "198601012010012003" },
+      "V (Lima)": { nama: "Bambang Sutrisno, S.Pd.", nip: "198305142009011005" },
+      "VI (Enam)": { nama: "Ratna Sari, S.Pd.", nip: "198411302008012006" }
+    };
+
+    // Generator 70 Siswa Tersebar di 6 Kelas (I - VI)
+    function generate70Students() {
+      const firstNames = [
+        "Andi", "Budi", "Citra", "Dina", "Eko", "Fitri", "Gilang", "Hana", "Indra", "Jihan",
+        "Kevin", "Laras", "Maulana", "Nadia", "Oki", "Putri", "Qori", "Rafa", "Salsa", "Tari",
+        "Umar", "Vina", "Wahyu", "Xena", "Yusuf", "Zahra", "Bagas", "Cahya", "Dimas", "Elsa",
+        "Fajar", "Gita", "Hafiz", "Intan", "Joko", "Keyla", "Lukman", "Maya", "Naufal", "Olivia",
+        "Prasetyo", "Rani", "Satria", "Tiara", "Usman", "Vivi", "Wildan", "Yanti", "Zaki", "Alya",
+        "Bayu", "Cantika", "Deni", "Erna", "Farhan", "Galuh", "Hendra", "Ika", "Jamal", "Kirana",
+        "Lutfi", "Mega", "Nanda", "Opan", "Puspita", "Rizky", "Sinta", "Taufik", "Ulfa", "Wulan"
+      ];
+      const lastNames = [
+        "Pratama", "Santoso", "Lestari", "Permata", "Wijaya", "Rahmawati", "Saputra", "Anggraini", "Kusuma", "Azzahra"
+      ];
+      const list = [];
+      for (let i = 0; i < 70; i++) {
+        const num = String(i + 1).padStart(3, "0");
+        const nisn = "012345" + String(6789 + i);
+        const nama = (i === 0) ? "Andi Pratama" : `${firstNames[i]} ${lastNames[i % lastNames.length]}`;
+        const kelas = (i === 0) ? "IV (Empat)" : KELAS_LIST[i % 6];
+        list.push({
+          ID_Siswa: "SIS-" + num,
+          NISN: nisn,
+          PIN_Siswa: nisn.slice(-4),
+          Nama: nama,
+          Kelas: kelas,
+          Kehadiran_Hadir: (i % 7 === 0) ? 21 : 22,
+          Kehadiran_Total: 22,
+          Level_Angka: (i % 3 === 0) ? 4 : 3,
+          Level_Judul: (i % 3 === 0) ? "Penjelajah Kebiasaan" : "Perintis Kebiasaan",
+          Hari_Aktif: 22 + (i % 6)
+        });
+      }
+      return list;
+    }
+
+    function createDefaultRecordForStudent(student) {
+      const isAndi = student.ID_Siswa === "SIS-001";
+      return {
+        habits: [
+          { Kode_Kebiasaan: "K1", Nama_Kebiasaan: "Bangun Pagi", Persentase: isAndi ? 95 : 85, Tipe_Bukti: "Foto", Detail_Bukti: "Foto", Refleksi_Siswa: "Saya bangun pukul 05.30 dan merapikan tempat tidur." },
+          { Kode_Kebiasaan: "K2", Nama_Kebiasaan: "Beribadah", Persentase: isAndi ? 100 : 90, Tipe_Bukti: "Audio", Detail_Bukti: "(01:12)", Refleksi_Siswa: "Saya beribadah dengan khusyuk." },
+          { Kode_Kebiasaan: "K3", Nama_Kebiasaan: "Berolahraga", Persentase: isAndi ? 90 : 80, Tipe_Bukti: "Foto", Detail_Bukti: "Foto", Refleksi_Siswa: "Saya bermain sepak bola bersama teman." },
+          { Kode_Kebiasaan: "K4", Nama_Kebiasaan: "Makan Sehat", Persentase: 85, Tipe_Bukti: "Checklist", Detail_Bukti: "Checklist", Refleksi_Siswa: "Saya makan sayur dan buah." },
+          { Kode_Kebiasaan: "K5", Nama_Kebiasaan: "Gemar Belajar", Persentase: isAndi ? 95 : 85, Tipe_Bukti: "Catatan", Detail_Bukti: "Catatan", Refleksi_Siswa: "Saya belajar matematika selama 30 menit." },
+          { Kode_Kebiasaan: "K6", Nama_Kebiasaan: "Bermasyarakat", Persentase: isAndi ? 90 : 80, Tipe_Bukti: "Foto", Detail_Bukti: "Foto", Refleksi_Siswa: "Saya membantu tetangga membersihkan lingkungan." },
+          { Kode_Kebiasaan: "K7", Nama_Kebiasaan: "Tidur Cepat", Persentase: isAndi ? 90 : 85, Tipe_Bukti: "Audio", Detail_Bukti: "(00:45)", Refleksi_Siswa: "Saya tidur pukul 21.00." }
+        ],
+        refleksi: {
+          Sudah_Kebiasaan: "Saya lebih disiplin bangun pagi dan belajar.",
+          Masih_Sulit: "Kadang masih malas olahraga.",
+          Rencana_Selanjutnya: "Saya ingin lebih rajin membantu orang tua."
+        },
+        evaluasi: {
+          Prestasi: [
+            "Konsisten menjalankan 7 Kebiasaan dengan baik.",
+            "Aktif dalam kegiatan sekolah dan masyarakat.",
+            "Menjadi teladan bagi teman-teman."
+          ],
+          Catatan_Guru: `${student.Nama} menunjukkan perkembangan karakter yang sangat baik. Terus pertahankan kebiasaan positif dan tingkatkan kegiatan belajar serta kepedulian terhadap lingkungan.`,
+          Catatan_Ortu: "Anak hari ini membantu membersihkan rumah.",
+          Badge_Ortu: "❤️ Hebat!"
+        }
+      };
+    }
+
+    const DEFAULT_STATE = {
+      sekolah: {
+        Pemkab: "Pemerintah Kabupaten Banyuwangi",
+        Dinas: "Dinas Pendidikan dan Kebudayaan",
+        Nama_Sekolah: "SD Negeri 3 Kendalrejo",
+        Alamat_Sekolah: "Jl. Paluagung No. 10, Kec. Tegaldlimo, Kab. Banyuwangi",
+        Periode_Aktif: "1 – 31 Mei 2026",
+        Tanggal_Laporan: "Kendalrejo, 31 Mei 2026"
+      },
+      siswaList: generate70Students(),
+      recordsByStudent: {},
+      activeStudentId: "SIS-001",
+      filterKelas: "IV (Empat)",
+      searchQuery: "",
+      pendingLoginStudentId: "SIS-001",
+      selectedHabitKode: "K3",
+      activeScreen: "dashboard",
+      activeRole: "siswa"
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem("state_7_kebiasaan_70siswa_v2");
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem("state_7_kebiasaan_70siswa_v2", JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getActiveStudent() {
+      return state.siswaList.find(s => s.ID_Siswa === state.activeStudentId) || state.siswaList[0];
+    }
+
+    function getStudentRecord(studentId) {
+      if (!state.recordsByStudent[studentId]) {
+        const st = state.siswaList.find(s => s.ID_Siswa === studentId) || getActiveStudent();
+        state.recordsByStudent[studentId] = createDefaultRecordForStudent(st);
+      }
+      return state.recordsByStudent[studentId];
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      persistState();
+      renderAll();
+      showToast("Data 6 Kelas & 70 Siswa dikembalikan ke awal!");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function toggleMobilePane(pane) {
+      const left = document.getElementById("leftPane");
+      const right = document.getElementById("rightPane");
+      if (pane === "left") {
+        left.classList.remove("pane-hidden-mobile");
+        right.classList.add("pane-hidden-mobile");
+      } else {
+        right.classList.remove("pane-hidden-mobile");
+        left.classList.add("pane-hidden-mobile");
+      }
+    }
+
+    // =========================================================================
+    // KOMUNIKASI API KE GOOGLE APPS SCRIPT (DARI NETLIFY)
+    // =========================================================================
+    function isGasConfigured() {
+      return GAS_API_URL && GAS_API_URL.startsWith("https://script.google.com/");
+    }
+
+    async function callGasApi(action, payloadObj = {}) {
+      if (!isGasConfigured()) return null;
+      try {
+        const res = await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action, ...payloadObj })
+        });
+        return await res.json();
+      } catch (err) {
+        console.warn("GAS API offline/CORS fallback:", err);
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // RENDER PANEL KIRI (OUTPUT LAPORAN PER SISWA)
+    // =========================================================================
+    function renderLeftReport() {
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      const s = state.sekolah;
+      const wali = WALI_KELAS_MAP[student.Kelas] || WALI_KELAS_MAP["IV (Empat)"];
+
+      document.getElementById("topActiveStudentTag").textContent = `${student.Nama} • Kelas ${student.Kelas}`;
+      document.getElementById("appStudentHeaderName").textContent = student.Nama;
+      document.getElementById("appSubHeader").textContent = `Kelas ${student.Kelas} • ${s.Nama_Sekolah}`;
+
+      document.getElementById("repPemkab").textContent = s.Pemkab;
+      document.getElementById("repDinas").textContent = s.Dinas;
+      document.getElementById("repSekolah").textContent = s.Nama_Sekolah;
+      document.getElementById("repAlamat").textContent = s.Alamat_Sekolah;
+      document.getElementById("repPeriode").textContent = "Periode : " + s.Periode_Aktif;
+
+      document.getElementById("repNama").textContent = student.Nama;
+      document.getElementById("repKelas").textContent = student.Kelas;
+      document.getElementById("repNisn").textContent = student.NISN;
+
+      const totalPct = rec.habits.reduce((acc, h) => acc + Number(h.Persentase || 0), 0);
+      const avgScore = Math.round(totalPct / rec.habits.length);
+      document.getElementById("repSkorTotal").textContent = avgScore + "%";
+
+      let predikat = "Sangat Baik";
+      let stars = "★★★★★";
+      if (avgScore < 60) { predikat = "Perlu Bimbingan"; stars = "★★☆☆☆"; }
+      else if (avgScore < 75) { predikat = "Cukup Baik"; stars = "★★★☆☆"; }
+      else if (avgScore < 85) { predikat = "Baik"; stars = "★★★★☆"; }
+      document.getElementById("repPredikat").textContent = predikat;
+      document.getElementById("repStars").textContent = stars;
+
+      const hadPct = Math.round((student.Kehadiran_Hadir / student.Kehadiran_Total) * 100);
+      document.getElementById("repKehadiranPct").textContent = hadPct + "%";
+      document.getElementById("repKehadiranHari").textContent = `(${student.Kehadiran_Hadir} / ${student.Kehadiran_Total} hari)`;
+
+      document.getElementById("repLevelTitle").textContent = student.Level_Judul;
+      document.getElementById("repLevelBadge").textContent = "Lv. " + student.Level_Angka;
+
+      const tbody = document.getElementById("repHabitsBody");
+      tbody.innerHTML = rec.habits.map((h, idx) => {
+        const meta = HABIT_META[idx] || { icon: "⭐" };
+        let buktiIcon = "📷";
+        if (h.Tipe_Bukti === "Audio") buktiIcon = "▶️";
+        else if (h.Tipe_Bukti === "Checklist") buktiIcon = "✅";
+        else if (h.Tipe_Bukti === "Catatan") buktiIcon = "📝";
+
+        return `
+          <tr>
+            <td style="text-align:center; font-weight:800;">${idx + 1}.</td>
+            <td>
+              <div class="habit-name-cell">
+                <span class="habit-icon-badge">${meta.icon}</span>
+                <span>${h.Nama_Kebiasaan}</span>
+              </div>
+            </td>
+            <td>
+              <div class="progress-cell">
+                <span style="min-width:32px;">${h.Persentase}%</span>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${h.Persentase}%;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="evidence-badge">${buktiIcon} ${h.Detail_Bukti || h.Tipe_Bukti}</span></td>
+            <td style="color:#334155;">${h.Refleksi_Siswa}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const chartArea = document.getElementById("repChartArea");
+      chartArea.innerHTML = rec.habits.map((h, idx) => {
+        const meta = HABIT_META[idx] || { color: "#16a34a" };
+        return `
+          <div class="chart-col" title="${h.Nama_Kebiasaan}: ${h.Persentase}%">
+            <div class="chart-val">${h.Persentase}%</div>
+            <div class="chart-bar" style="height:${Math.max(12, h.Persentase)}%; background:${meta.color};"></div>
+          </div>
+        `;
+      }).join("");
+
+      const pList = document.getElementById("repPrestasiList");
+      pList.innerHTML = (rec.evaluasi.Prestasi || []).map(item => `
+        <li><span>✅</span><span>${item}</span></li>
+      `).join("");
+
+      document.getElementById("repCatatanGuru").textContent = rec.evaluasi.Catatan_Guru;
+      document.getElementById("repTanggalTTD").textContent = s.Tanggal_Laporan;
+      document.getElementById("repJabatanGuru").textContent = "Guru Kelas " + student.Kelas;
+      document.getElementById("repSignCursive").textContent = wali.nama.split(",")[0];
+      document.getElementById("repNamaGuru").textContent = wali.nama;
+      document.getElementById("repNipGuru").textContent = "NIP. " + wali.nip;
+
+      document.getElementById("repRef1").textContent = rec.refleksi.Sudah_Kebiasaan;
+      document.getElementById("repRef2").textContent = rec.refleksi.Masih_Sulit;
+      document.getElementById("repRef3").textContent = rec.refleksi.Rencana_Selanjutnya;
+    }
+
+    // =========================================================================
+    // RENDER PANEL KANAN (INTERACTIVE UI/UX 6 KELAS & 70 SISWA)
+    // =========================================================================
+    function switchRole(role) {
+      state.activeRole = role;
+      document.querySelectorAll(".role-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === role);
+      });
+      if (role === "siswa") switchScreen("dashboard");
+      else if (role === "ortu") switchScreen("ortu");
+      else if (role === "guru") switchScreen("guru");
+    }
+
+    function switchScreen(screen) {
+      state.activeScreen = screen;
+      document.querySelectorAll(".screen-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.screen === screen);
+      });
+      renderRightUI();
+    }
+
+    function openHabitDetail(kode) {
+      state.selectedHabitKode = kode;
+      switchScreen("detail");
+    }
+
+    function selectFilterKelas(kelas) {
+      state.filterKelas = kelas;
+      const firstInClass = state.siswaList.find(s => s.Kelas === kelas);
+      if (firstInClass) state.pendingLoginStudentId = firstInClass.ID_Siswa;
+      renderRightUI();
+    }
+
+    function selectPendingStudent(id) {
+      state.pendingLoginStudentId = id;
+      renderRightUI();
+    }
+
+    async function confirmLoginStudent(requirePin) {
+      const target = state.siswaList.find(s => s.ID_Siswa === state.pendingLoginStudentId);
+      if (!target) return;
+
+      if (requirePin) {
+        const inputPin = (document.getElementById("inpStudentPin")?.value || "").trim();
+        if (inputPin !== String(target.PIN_Siswa)) {
+          showToast(`PIN salah! (Petunjuk demo: ${target.PIN_Siswa})`);
+          return;
+        }
+      }
+
+      state.activeStudentId = target.ID_Siswa;
+      persistState();
+
+      // Ambil data terbaru dari Google Sheets jika terhubung
+      const apiRes = await callGasApi("getStudentDetail", { studentId: target.ID_Siswa });
+      if (apiRes && apiRes.success && apiRes.data) {
+        state.recordsByStudent[target.ID_Siswa] = {
+          habits: apiRes.data.habits,
+          refleksi: apiRes.data.refleksi,
+          evaluasi: {
+            Prestasi: JSON.parse(apiRes.data.evaluasi.Prestasi_JSON || "[]"),
+            Catatan_Guru: apiRes.data.evaluasi.Catatan_Guru || "",
+            Catatan_Ortu: apiRes.data.evaluasi.Catatan_Ortu || "",
+            Badge_Ortu: apiRes.data.evaluasi.Badge_Ortu || "❤️ Hebat!"
+          }
+        };
+        persistState();
+      }
+
+      switchScreen("dashboard");
+      renderLeftReport();
+      showToast(`Masuk sebagai ${target.Nama} (Kelas ${target.Kelas})`);
+    }
+
+    function renderRightUI() {
+      const container = document.getElementById("appScreenBody");
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      const avgScore = Math.round(rec.habits.reduce((a, b) => a + Number(b.Persentase), 0) / rec.habits.length);
+
+      switch (state.activeScreen) {
+        case "login":
+          const filteredStudents = state.siswaList.filter(s => {
+            const matchKelas = state.filterKelas === "ALL" || s.Kelas === state.filterKelas;
+            const matchQuery = !state.searchQuery || s.Nama.toLowerCase().includes(state.searchQuery.toLowerCase()) || String(s.NISN).includes(state.searchQuery);
+            return matchKelas && matchQuery;
+          });
+          const pendingStudent = state.siswaList.find(s => s.ID_Siswa === state.pendingLoginStudentId) || filteredStudents[0] || student;
+
+          container.innerHTML = `
+            <div class="ui-card" style="background:linear-gradient(135deg,#eff6ff,#f0fdf4);">
+              <div class="ui-card-title"><span>🔑 Masuk Akun Siswa (70 Anak)</span><span class="status-chip">${state.siswaList.length} Siswa</span></div>
+              <p style="font-size:11px; color:#475569; margin-bottom:8px;">Pilih <strong>Kelas (I–VI)</strong> lalu klik <strong>Nama Kamu Sendiri</strong>:</p>
+              <div class="kelas-grid">
+                ${KELAS_LIST.map(k => `
+                  <button class="kelas-btn ${state.filterKelas === k ? "active" : ""}" onclick="selectFilterKelas('${k}')">Kelas ${k.split(" ")[0]}</button>
+                `).join("")}
+              </div>
+              <input type="text" class="form-control" placeholder="🔍 Cari nama atau NISN siswa..." value="${state.searchQuery}"
+                oninput="state.searchQuery = this.value; renderRightUI();" />
+            </div>
+
+            <div class="ui-card">
+              <div class="ui-card-title"><span>Daftar Siswa (${filteredStudents.length} anak)</span></div>
+              <div class="student-pick-list">
+                ${filteredStudents.map(s => `
+                  <div class="student-pick-item ${s.ID_Siswa === pendingStudent?.ID_Siswa ? "selected" : ""}" onclick="selectPendingStudent('${s.ID_Siswa}')">
+                    <div>
+                      <strong>${s.Nama}</strong>
+                      <div style="font-size:10px; color:#64748b;">Kelas ${s.Kelas} • NISN: ${s.NISN}</div>
+                    </div>
+                    <span class="status-chip">${s.ID_Siswa === pendingStudent?.ID_Siswa ? "Dipilih ✓" : "Pilih"}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            ${pendingStudent ? `
+              <div class="ui-card" style="border-color:#93c5fd;">
+                <div class="ui-card-title"><span>Verifikasi: ${pendingStudent.Nama}</span></div>
+                <div class="form-group">
+                  <label class="form-label">Masukkan PIN 4 Digit (4 digit terakhir NISN: <strong>${pendingStudent.PIN_Siswa}</strong>)</label>
+                  <input type="password" maxlength="4" class="form-control" id="inpStudentPin" placeholder="Contoh: ${pendingStudent.PIN_Siswa}" />
+                </div>
+                <button class="btn-app-primary" onclick="confirmLoginStudent(true)">✓ Masuk dengan PIN</button>
+                <button class="btn-app-secondary" onclick="confirmLoginStudent(false)">⚡ Masuk Langsung (Mode Simulasi)</button>
+              </div>
+            ` : ""}
+          `;
+          break;
+
+        case "dashboard":
+          container.innerHTML = `
+            <div class="ui-card" style="background:linear-gradient(135deg,#e0f2fe,#f0fdf4);">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div style="font-size:14.5px; font-weight:800; color:#0f172a;">Halo, ${student.Nama.split(" ")[0]} 👋</div>
+                <span class="status-chip">Kelas ${student.Kelas.split(" ")[0]}</span>
+              </div>
+              <div style="font-size:11px; color:#475569; margin-bottom:8px;">Isi kebiasaanmu hari ini atas nama <strong>${student.Nama}</strong>:</div>
+              <div class="ui-card-title">
+                <span>Skor Karakter Kamu</span>
+                <span style="color:#16a34a; font-size:15px;">${avgScore}%</span>
+              </div>
+              <div class="progress-track" style="height:10px;">
+                <div class="progress-fill" style="width:${avgScore}%;"></div>
+              </div>
+            </div>
+
+            <div>
+              ${rec.habits.map((h, idx) => {
+                const meta = HABIT_META[idx];
+                return `
+                  <div class="habit-row-item" onclick="openHabitDetail('${h.Kode_Kebiasaan}')">
+                    <div class="habit-row-left">
+                      <span class="habit-icon-badge" style="width:30px; height:30px; font-size:15px;">${meta.icon}</span>
+                      <div class="habit-row-info">
+                        <strong>${h.Nama_Kebiasaan}</strong>
+                        <span>${h.Refleksi_Siswa.substring(0, 36)}...</span>
+                      </div>
+                    </div>
+                    <span class="status-chip">${h.Persentase}% ✏️</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+          break;
+
+        case "detail":
+          const currentHabit = rec.habits.find(h => h.Kode_Kebiasaan === state.selectedHabitKode) || rec.habits[0];
+          const metaObj = HABIT_META.find(m => m.kode === currentHabit.Kode_Kebiasaan) || HABIT_META[0];
+          container.innerHTML = `
+            <div class="ui-card">
+              <div class="ui-card-title">
+                <span>${metaObj.icon} ${currentHabit.Nama_Kebiasaan} (${student.Nama.split(" ")[0]})</span>
+                <button onclick="switchScreen('dashboard')" style="border:none; background:#e2e8f0; padding:3px 8px; border-radius:6px; font-size:11px; cursor:pointer;">← Kembali</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Pilih Kebiasaan</label>
+                <select class="form-control" onchange="openHabitDetail(this.value)">
+                  ${rec.habits.map(h => `<option value="${h.Kode_Kebiasaan}" ${h.Kode_Kebiasaan === currentHabit.Kode_Kebiasaan ? "selected" : ""}>${h.Nama_Kebiasaan}</option>`).join("")}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Persentase Capaian: <strong id="rangeLabel" style="color:#16a34a;">${currentHabit.Persentase}%</strong></label>
+                <input type="range" min="0" max="100" step="5" value="${currentHabit.Persentase}" class="form-control"
+                  oninput="document.getElementById('rangeLabel').textContent = this.value + '%'" id="inpHabitPct" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Jenis Bukti Kegiatan</label>
+                <select class="form-control" id="inpHabitBuktiTipe">
+                  <option value="Foto" ${currentHabit.Tipe_Bukti === "Foto" ? "selected" : ""}>📷 Foto Kegiatan</option>
+                  <option value="Audio" ${currentHabit.Tipe_Bukti === "Audio" ? "selected" : ""}>🎙️ Voice Note / Audio</option>
+                  <option value="Checklist" ${currentHabit.Tipe_Bukti === "Checklist" ? "selected" : ""}>✅ Checklist Harian</option>
+                  <option value="Catatan" ${currentHabit.Tipe_Bukti === "Catatan" ? "selected" : ""}>📝 Catatan Tertulis</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Label / Durasi Bukti</label>
+                <input type="text" class="form-control" id="inpHabitBuktiDetail" value="${currentHabit.Detail_Bukti}" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Refleksi Siswa</label>
+                <textarea rows="3" class="form-control" id="inpHabitRefleksi">${currentHabit.Refleksi_Siswa}</textarea>
+              </div>
+
+              <button class="btn-app-primary" onclick="submitHabitForm('${currentHabit.Kode_Kebiasaan}')">
+                ✓ Simpan & Sinkron ke Laporan ${student.Nama.split(" ")[0]}
+              </button>
+            </div>
+          `;
+          break;
+
+        case "jurnal":
+          container.innerHTML = `
+            <div class="ui-card" style="background:#fffbeb; border-color:#fde68a;">
+              <div class="ui-card-title"><span>📓 Jurnal Harian ${student.Nama}</span><span style="font-size:11px; color:#b45309;">Kelas ${student.Kelas.split(" ")[0]}</span></div>
+              <p style="font-size:11px; color:#78350f;">Catatan aktivitas harian pribadi milik ${student.Nama}.</p>
+            </div>
+            ${rec.habits.map((h, i) => `
+              <div class="ui-card" style="padding:10px 12px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+                  <span>${HABIT_META[i].icon} ${h.Nama_Kebiasaan}</span>
+                  <span style="color:#16a34a;">${h.Tipe_Bukti}</span>
+                </div>
+                <p style="font-size:11px; color:#475569; margin-top:4px;">“${h.Refleksi_Siswa}”</p>
+              </div>
+            `).join("")}
+          `;
+          break;
+
+        case "perkembangan":
+          container.innerHTML = `
+            <div class="ui-card" style="text-align:center;">
+              <div class="ui-card-title"><span>📈 Progres ${student.Nama}</span><span class="status-chip">Lv. ${student.Level_Angka}</span></div>
+              <div style="font-size:32px; font-weight:900; color:#16a34a; margin:6px 0;">${avgScore}%</div>
+              <div style="font-size:12px; font-weight:700; color:#334155;">${student.Level_Judul}</div>
+            </div>
+            <div class="ui-card">
+              ${rec.habits.map((h, i) => `
+                <div style="margin-bottom:8px;">
+                  <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; margin-bottom:3px;">
+                    <span>${HABIT_META[i].icon} ${h.Nama_Kebiasaan}</span>
+                    <span>${h.Persentase}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${h.Persentase}%; background:${HABIT_META[i].color};"></div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+          break;
+
+        case "refleksi":
+          container.innerHTML = `
+            <div class="ui-card">
+              <div class="ui-card-title"><span>💡 Refleksi Diri (${student.Nama})</span></div>
+              <div class="form-group">
+                <label class="form-label">1. Apa yang sudah menjadi kebiasaanku?</label>
+                <textarea rows="2" class="form-control" id="inpRef1">${rec.refleksi.Sudah_Kebiasaan}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">2. Apa yang masih sulit?</label>
+                <textarea rows="2" class="form-control" id="inpRef2">${rec.refleksi.Masih_Sulit}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">3. Apa yang ingin aku lakukan selanjutnya?</label>
+                <textarea rows="2" class="form-control" id="inpRef3">${rec.refleksi.Rencana_Selanjutnya}</textarea>
+              </div>
+              <button class="btn-app-primary" onclick="submitRefleksiForm()">✓ Simpan Refleksi ke Laporan</button>
+            </div>
+          `;
+          break;
+
+        case "ortu":
+          container.innerHTML = `
+            <div class="ui-card" style="background:linear-gradient(135deg,#fdf2f8,#eff6ff);">
+              <div class="ui-card-title"><span>👨‍👩‍👦 Pendampingan Orang Tua</span></div>
+              <p style="font-size:11px; color:#475569;">Ananda: <strong>${student.Nama}</strong> (Kelas ${student.Kelas})</p>
+            </div>
+            <div class="ui-card">
+              <div class="form-group">
+                <label class="form-label">Catatan Orang Tua</label>
+                <textarea rows="3" class="form-control" id="inpCatatanOrtu">${rec.evaluasi.Catatan_Ortu}</textarea>
+              </div>
+              <label class="form-label">Kirim Apresiasi</label>
+              <div class="badge-row">
+                ${["❤️ Hebat!", "⭐ Bagus!", "👍 Teruskan!"].map(b => `
+                  <button class="badge-btn ${rec.evaluasi.Badge_Ortu === b ? "active" : ""}" onclick="selectOrtuBadge('${b}')">${b}</button>
+                `).join("")}
+              </div>
+              <button class="btn-app-primary" style="margin-top:12px;" onclick="submitOrtuForm()">✓ Simpan Pendampingan</button>
+            </div>
+          `;
+          break;
+
+        case "guru":
+          const guruFiltered = state.siswaList.filter(s => s.Kelas === state.filterKelas);
+          container.innerHTML = `
+            <div class="ui-card">
+              <div class="ui-card-title"><span>👩‍🏫 Dashboard Guru (6 Kelas)</span><span class="status-chip">${state.siswaList.length} Total</span></div>
+              <div class="form-group">
+                <label class="form-label">Filter Kelas</label>
+                <select class="form-control" onchange="state.filterKelas = this.value; renderRightUI();">
+                  ${KELAS_LIST.map(k => `<option value="${k}" ${state.filterKelas === k ? "selected" : ""}>Kelas ${k}</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pilih Siswa di Kelas ${state.filterKelas} (${guruFiltered.length} anak)</label>
+                <select class="form-control" onchange="changeActiveStudent(this.value)">
+                  ${guruFiltered.map(s => `<option value="${s.ID_Siswa}" ${s.ID_Siswa === student.ID_Siswa ? "selected" : ""}>${s.Nama} (NISN: ${s.NISN})</option>`).join("")}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Catatan Wali Kelas di Laporan</label>
+                <textarea rows="3" class="form-control" id="inpCatatanGuru">${rec.evaluasi.Catatan_Guru}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Poin Prestasi & Apresiasi (Per baris)</label>
+                <textarea rows="3" class="form-control" id="inpPrestasiGuru">${(rec.evaluasi.Prestasi || []).join("\n")}</textarea>
+              </div>
+              <button class="btn-app-primary" onclick="submitGuruForm()">✓ Simpan Evaluasi Siswa</button>
+            </div>
+
+            <div class="ui-card">
+              <div class="ui-card-title"><span>📥 Impor Daftar Siswa Sekolah Asli</span></div>
+              <p style="font-size:10.5px; color:#64748b; margin-bottom:6px;">Format per baris: <code>NISN | Nama Lengkap | Kelas</code> (Contoh: <code>0123456789 | Budi Santoso | IV (Empat)</code>)</p>
+              <textarea rows="3" class="form-control" id="inpBulkStudents" placeholder="0123456789 | Andi Pratama | IV (Empat)"></textarea>
+              <button class="btn-app-secondary" onclick="submitBulkImport()">+ Tambahkan ke Daftar Siswa</button>
+            </div>
+          `;
+          break;
+
+        case "profil":
+          container.innerHTML = `
+            <div class="ui-card" style="text-align:center;">
+              <div style="font-size:40px; margin-bottom:4px;">👦🏻</div>
+              <div style="font-size:15px; font-weight:800;">${student.Nama}</div>
+              <div style="font-size:11.5px; color:#64748b;">Kelas ${student.Kelas} • NISN: ${student.NISN}</div>
+              <div style="margin-top:8px;"><span class="level-pill">${student.Level_Judul} (Lv. ${student.Level_Angka})</span></div>
+            </div>
+            <div class="ui-card">
+              <div class="ui-card-title"><span>Portofolio Digital Pribadi</span></div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+                <div style="background:#eff6ff; padding:8px; border-radius:10px;"><strong>18</strong><div style="font-size:10px;">Foto</div></div>
+                <div style="background:#f0fdf4; padding:8px; border-radius:10px;"><strong>12</strong><div style="font-size:10px;">Voice Note</div></div>
+                <div style="background:#fffbeb; padding:8px; border-radius:10px;"><strong>${student.Hari_Aktif}</strong><div style="font-size:10px;">Hari Aktif</div></div>
+              </div>
+              <button class="btn-app-secondary" style="margin-top:12px;" onclick="switchScreen('login')">🔄 Keluar / Ganti Siswa Lain</button>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    // =========================================================================
+    // AKSI FORM PER SISWA (TERISOLASI PER ID_SISWA)
+    // =========================================================================
+    async function submitHabitForm(kode) {
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      const pct = Number(document.getElementById("inpHabitPct").value);
+      const tipe = document.getElementById("inpHabitBuktiTipe").value;
+      const detail = document.getElementById("inpHabitBuktiDetail").value.trim() || tipe;
+      const refleksi = document.getElementById("inpHabitRefleksi").value.trim();
+
+      const idx = rec.habits.findIndex(h => h.Kode_Kebiasaan === kode);
+      if (idx > -1) {
+        rec.habits[idx].Persentase = pct;
+        rec.habits[idx].Tipe_Bukti = tipe;
+        rec.habits[idx].Detail_Bukti = detail;
+        rec.habits[idx].Refleksi_Siswa = refleksi;
+      }
+
+      persistState();
+      renderLeftReport();
+      showToast(`Capaian ${student.Nama} disimpan!`);
+
+      await callGasApi("saveHabit", {
+        payload: {
+          idSiswa: student.ID_Siswa,
+          kodeKebiasaan: kode,
+          namaKebiasaan: rec.habits[idx].Nama_Kebiasaan,
+          persentase: pct,
+          tipeBukti: tipe,
+          detailBukti: detail,
+          refleksiSiswa: refleksi
+        }
+      });
+    }
+
+    async function submitRefleksiForm() {
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      rec.refleksi.Sudah_Kebiasaan = document.getElementById("inpRef1").value.trim();
+      rec.refleksi.Masih_Sulit = document.getElementById("inpRef2").value.trim();
+      rec.refleksi.Rencana_Selanjutnya = document.getElementById("inpRef3").value.trim();
+
+      persistState();
+      renderLeftReport();
+      showToast(`Refleksi ${student.Nama} diperbarui!`);
+
+      await callGasApi("saveRefleksi", {
+        payload: {
+          idSiswa: student.ID_Siswa,
+          sudahKebiasaan: rec.refleksi.Sudah_Kebiasaan,
+          masihSulit: rec.refleksi.Masih_Sulit,
+          rencanaSelanjutnya: rec.refleksi.Rencana_Selanjutnya
+        }
+      });
+    }
+
+    function selectOrtuBadge(badge) {
+      const rec = getStudentRecord(getActiveStudent().ID_Siswa);
+      rec.evaluasi.Badge_Ortu = badge;
+      renderRightUI();
+    }
+
+    async function submitOrtuForm() {
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      rec.evaluasi.Catatan_Ortu = document.getElementById("inpCatatanOrtu").value.trim();
+      persistState();
+      showToast(`Catatan orang tua ${student.Nama} tersimpan!`);
+
+      await callGasApi("saveEvaluasi", {
+        payload: {
+          idSiswa: student.ID_Siswa,
+          catatanOrtu: rec.evaluasi.Catatan_Ortu,
+          badgeOrtu: rec.evaluasi.Badge_Ortu
+        }
+      });
+    }
+
+    function changeActiveStudent(studentId) {
+      state.activeStudentId = studentId;
+      const st = getActiveStudent();
+      state.filterKelas = st.Kelas;
+      persistState();
+      renderAll();
+      showToast(`Menampilkan laporan: ${st.Nama}`);
+    }
+
+    async function submitGuruForm() {
+      const student = getActiveStudent();
+      const rec = getStudentRecord(student.ID_Siswa);
+      rec.evaluasi.Catatan_Guru = document.getElementById("inpCatatanGuru").value.trim();
+      const rawPrestasi = document.getElementById("inpPrestasiGuru").value.split("\n").map(x => x.trim()).filter(Boolean);
+      rec.evaluasi.Prestasi = rawPrestasi;
+
+      persistState();
+      renderLeftReport();
+      showToast(`Evaluasi guru untuk ${student.Nama} disimpan!`);
+
+      await callGasApi("saveEvaluasi", {
+        payload: {
+          idSiswa: student.ID_Siswa,
+          catatanGuru: rec.evaluasi.Catatan_Guru,
+          prestasiJson: JSON.stringify(rawPrestasi)
+        }
+      });
+    }
+
+    async function submitBulkImport() {
+      const raw = document.getElementById("inpBulkStudents").value.trim();
+      if (!raw) return showToast("Isi daftar siswa terlebih dahulu.");
+
+      const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
+      const parsed = lines.map((line, i) => {
+        const parts = line.split("|").map(p => p.trim());
+        const nisn = parts[0] || String(Date.now() + i).slice(-10);
+        const nama = parts[1] || ("Siswa Baru " + (i + 1));
+        const kelas = KELAS_LIST.includes(parts[2]) ? parts[2] : state.filterKelas;
+        return {
+          ID_Siswa: "SIS-" + String(state.siswaList.length + i + 1).padStart(3, "0"),
+          NISN: nisn,
+          PIN_Siswa: nisn.slice(-4),
+          Nama: nama,
+          Kelas: kelas,
+          Kehadiran_Hadir: 22,
+          Kehadiran_Total: 22,
+          Level_Angka: 3,
+          Level_Judul: "Perintis Kebiasaan",
+          Hari_Aktif: 22
+        };
+      });
+
+      state.siswaList = state.siswaList.concat(parsed);
+      persistState();
+      renderRightUI();
+      showToast(`${parsed.length} siswa baru berhasil ditambahkan!`);
+
+      await callGasApi("importSiswa", {
+        payload: {
+          replaceExisting: false,
+          students: parsed.map(p => ({ nisn: p.NISN, nama: p.Nama, kelas: p.Kelas }))
+        }
+      });
+    }
+
+    function renderAll() {
+      renderLeftReport();
+      renderRightUI();
+    }
+
+    window.addEventListener("DOMContentLoaded", async function() {
+      const pill = document.getElementById("apiStatusPill");
+      renderAll();
+
+      if (isGasConfigured()) {
+        const initRes = await callGasApi("getInitialData", { studentId: state.activeStudentId });
+        if (initRes && initRes.success && initRes.data) {
+          pill.textContent = "🟢 Terhubung Google Sheets";
+          if (initRes.data.siswaList && initRes.data.siswaList.length) {
+            state.siswaList = initRes.data.siswaList;
+          }
+          if (initRes.data.habits && initRes.data.habits.length) {
+            state.recordsByStudent[state.activeStudentId] = {
+              habits: initRes.data.habits,
+              refleksi: initRes.data.refleksi,
+              evaluasi: {
+                Prestasi: JSON.parse(initRes.data.evaluasi.Prestasi_JSON || "[]"),
+                Catatan_Guru: initRes.data.evaluasi.Catatan_Guru || "",
+                Catatan_Ortu: initRes.data.evaluasi.Catatan_Ortu || "",
+                Badge_Ortu: initRes.data.evaluasi.Badge_Ortu || "❤️ Hebat!"
+              }
+            };
+          }
+          persistState();
+          renderAll();
+        } else {
+          pill.textContent = "🟡 Mode Lokal (Cek izin Web App GAS)";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
